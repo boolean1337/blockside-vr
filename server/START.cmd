@@ -6,7 +6,8 @@ where node.exe >nul 2>nul || (
  pause
  exit /b 1
 )
-if not exist "node_modules\ws\index.js" (
+node.exe -e "require('ws');require('@roamhq/wrtc')" >nul 2>nul
+if errorlevel 1 (
  call npm.cmd ci --omit=dev --ignore-scripts --no-audit --no-fund
  if errorlevel 1 goto failed
 )

@@ -1,3 +1,5 @@
 node_modules/
 players.json*
 *.log
+*.pem
+*.tmp
